@@ -21,46 +21,100 @@ const challenges = [
   'Limited user readiness, inconsistent training and weak operational handover.',
 ];
 
-const services = [
+const services: Array<{ n: string; title: string; body: string; glyph: React.ReactNode }> = [
   {
     n: '01',
-    title: 'SAP Transformation Advisory & Readiness',
-    body: 'Assess transformation objectives, current-state risks, operating-model implications, custom-code and data concerns, control dependencies and delivery readiness. We translate findings into prioritized decisions and a practical roadmap.',
+    title: 'Advisory & Readiness',
+    body: 'Assess objectives, custom-code and data risks, control dependencies and delivery readiness. Out: a prioritized roadmap.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M4 20h16M6 20V10m4 10V6m4 14v-8m4 8V13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     n: '02',
-    title: 'SAP S/4HANA Planning & Implementation Support',
-    body: 'Support greenfield, system-conversion and selective-transition programmes through fit-to-standard governance, requirements, design, testing, cutover and operational handover for agreed workstreams.',
+    title: 'S/4HANA Implementation',
+    body: 'Greenfield, system-conversion and selective-transition support — fit-to-standard governance, design, testing, cutover, handover.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <rect x="3" y="4" width="18" height="12" rx="1.6" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M7 20h10M12 16v4M7 9h6M7 12h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     n: '03',
-    title: 'Finance & Source-to-Pay Transformation',
-    body: 'Connect Record-to-Report and Source-to-Pay process design with master-data ownership, workflow, reporting, access and controls. The focus is a coherent target process — not isolated configuration.',
+    title: 'Finance & Source-to-Pay',
+    body: 'R2R and S2P process, master-data ownership, workflow, reporting, access and controls designed as one coherent target process.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M12 7v10M9 10h4.5a1.5 1.5 0 0 1 0 3H10a1.5 1.5 0 0 0 0 3h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     n: '04',
-    title: 'SAP Security, Identity & GRC',
-    body: 'Design and improve role architecture, Fiori and data authorization, segregation of duties, privileged access, control monitoring, evidence and remediation across on-premise, cloud and hybrid SAP environments.',
+    title: 'Security, Identity & GRC',
+    body: 'Role architecture, Fiori authorization, SoD, privileged access, control monitoring, evidence and remediation.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 3 5 6v6c0 4.4 3 7.9 7 9 4-1.1 7-4.6 7-9V6l-7-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="m9 12 2.2 2.2L15 10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     n: '05',
-    title: 'SAP BTP, Integration & Extensibility Decisions',
-    body: 'Support fit-to-standard, API, integration and extension decisions with explicit ownership, architecture, risk and lifecycle considerations. Services may include Integration Suite and governed side-by-side extension planning where appropriate.',
+    title: 'BTP, Integration & Extensibility',
+    body: 'Integration Suite, API and extension decisions with explicit ownership, architecture, risk and lifecycle considerations.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="5" cy="12" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="19" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="19" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M7 12h4l4-6m-8 6h4l4 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     n: '06',
-    title: 'Data Migration, Reconciliation & Analytics',
-    body: 'Support data ownership, cleansing, mapping, migration, validation and reconciliation. Analytics services align operational and executive reporting requirements with the target SAP data and process model.',
+    title: 'Data Migration & Analytics',
+    body: 'Data ownership, cleansing, mapping, migration, validation and reconciliation — plus analytics aligned to the target model.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <ellipse cx="7" cy="6" rx="4" ry="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3 6v6c0 1.1 1.8 2 4 2M3 12v4c0 1.1 1.8 2 4 2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="m13 15 3-3 3 3M16 12v8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     n: '07',
     title: 'Change, Training & Adoption',
-    body: 'Prepare process owners, super users and end users through role-based learning, practical guidance, communications, readiness activities and adoption support connected to the implemented process.',
+    body: 'Role-based learning, practical guidance, communications and readiness activities connected to the implemented process.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3 20c.8-3 3.1-4.8 6-4.8s5.2 1.8 6 4.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="17" cy="7" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M20 15c-.5-1.8-1.9-2.8-3-2.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     n: '08',
-    title: 'Post-Go-Live Stabilization & Lifecycle Support',
-    body: 'Assess defects, access issues, control gaps, workflow friction and support ownership. Establish a prioritized stabilization plan and, where agreed, provide optimization, release-readiness or application-support services.',
+    title: 'Post-Go-Live Stabilization',
+    body: 'Defect triage, access fixes, control gap closure, workflow friction removal — plus optional optimization and lifecycle support.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M4 15a8 8 0 0 1 14-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="m18 6 1 4-4-1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20 9a8 8 0 0 1-14 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="m6 18-1-4 4 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
 ];
 
@@ -119,30 +173,73 @@ const phases = [
   },
 ];
 
-const whyIrsl = [
+const whyIrsl: Array<{ title: string; body: string; glyph: React.ReactNode }> = [
   {
-    title: 'Security and controls embedded early',
-    body: 'Identity, authorization, SoD, privacy, logging and evidence requirements are considered with the target process and technology design.',
+    title: 'Security and controls, embedded early',
+    body: 'Identity, authorization, SoD, privacy, logging and evidence sit in the process and technology design — not after go-live.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M12 3 5 6v6c0 4.4 3 7.9 7 9 4-1.1 7-4.6 7-9V6l-7-3Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
-    title: 'Business and technical decisions connected',
-    body: 'We align process ownership, data, integration, extensibility, testing and operational support rather than treating them as separate project conversations.',
+    title: 'Business and technical decisions, connected',
+    body: 'Process ownership, data, integration, testing and support — handled as one conversation, not five parallel ones.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="6" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="18" cy="6" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="6" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="18" cy="18" r="2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M8 6h8M8 18h8M6 8v8M18 8v8" stroke="currentColor" strokeWidth="1.3" />
+      </svg>
+    ),
   },
   {
-    title: 'Evidence-led recommendations',
-    body: 'We distinguish verified facts, assumptions and recommendations and connect each engagement to explicit decisions and acceptance criteria.',
+    title: 'Evidence-led, not opinion-led',
+    body: 'Verified facts, assumptions and recommendations are labelled separately. Every engagement ties to explicit acceptance criteria.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M6 4h9l4 4v12H6z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M15 4v4h4" stroke="currentColor" strokeWidth="1.6" />
+        <path d="m9 13 2 2 4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: 'Controlled specialist coverage',
-    body: 'Defined workstreams are led by accountable specialists, with transparent partner or associate coverage where additional expertise is required.',
+    body: 'Named leads for every workstream. Partner and associate coverage is transparent when it adds real value.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <circle cx="9" cy="9" r="3" stroke="currentColor" strokeWidth="1.6" />
+        <circle cx="17" cy="8" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3 20c.9-3 3.2-4.6 6-4.6s5.1 1.6 6 4.6M14.5 20c.5-2.3 2-3.5 3.5-3.5s3 1.2 3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
   {
     title: 'Lifecycle perspective',
-    body: 'Planning, build and go-live decisions are evaluated for their impact on supportability, governance, release readiness and ongoing ownership.',
+    body: 'Build decisions are evaluated against supportability, governance, release readiness and day-two ownership.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M4 15a8 8 0 0 1 14-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="m18 6 1 4-4-1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20 9a8 8 0 0 1-14 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="m6 18-1-4 4 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   },
   {
     title: 'Practical enablement',
-    body: 'Role-based training and operational handover help process owners and users understand how to operate the new environment responsibly.',
+    body: 'Role-based training and operational handover, so your team can run the new environment responsibly.',
+    glyph: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M3 7 12 3l9 4-9 4-9-4Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M7 10v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M21 7v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    ),
   },
 ];
 
@@ -325,15 +422,20 @@ export default function SapTransformationPage() {
             {services.map((s) => (
               <article
                 key={s.n}
-                className="relative flex flex-col bg-white p-6 transition hover:bg-tint/40"
+                className="group relative flex flex-col bg-white p-6 transition hover:bg-tint/40"
               >
-                <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-brand">
-                  {s.n}
-                </span>
-                <h3 className="mb-3 mt-3 text-[16px] font-bold leading-tight tracking-tight text-ink text-balance">
+                <div className="mb-5 flex items-start justify-between">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-tint text-brand transition group-hover:bg-white">
+                    <span className="inline-block h-5 w-5">{s.glyph}</span>
+                  </span>
+                  <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-brand">
+                    {s.n}
+                  </span>
+                </div>
+                <h3 className="mb-3 text-[15.5px] font-bold leading-tight tracking-tight text-ink text-balance">
                   {s.title}
                 </h3>
-                <p className="text-[13.5px] leading-relaxed text-muted">{s.body}</p>
+                <p className="text-[13px] leading-relaxed text-muted">{s.body}</p>
               </article>
             ))}
           </div>
@@ -424,7 +526,12 @@ export default function SapTransformationPage() {
           <div className="mt-10 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {whyIrsl.map((w) => (
               <div key={w.title} className="bg-white p-6">
-                <h3 className="mb-2 text-[15.5px] font-bold tracking-tight text-ink">{w.title}</h3>
+                <span className="mb-4 inline-grid h-10 w-10 place-items-center rounded-lg bg-tint text-brand">
+                  <span className="inline-block h-5 w-5">{w.glyph}</span>
+                </span>
+                <h3 className="mb-2 text-[15.5px] font-bold tracking-tight text-ink text-balance">
+                  {w.title}
+                </h3>
                 <p className="text-[13.5px] leading-relaxed text-muted">{w.body}</p>
               </div>
             ))}

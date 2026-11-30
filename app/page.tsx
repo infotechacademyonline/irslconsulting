@@ -7,6 +7,7 @@ import { FeaturedCaseStudy } from '@/components/sections/FeaturedCaseStudy';
 import { Hero } from '@/components/sections/Hero';
 import { ImpactBand } from '@/components/sections/ImpactBand';
 import { PartnerStrip } from '@/components/sections/PartnerStrip';
+import { SapTransformationBand } from '@/components/sections/SapTransformationBand';
 import { PlatformBand } from '@/components/sections/PlatformBand';
 import { SectorsGrid } from '@/components/sections/SectorsGrid';
 import { SolutionsGrid } from '@/components/sections/SolutionsGrid';
@@ -22,6 +23,7 @@ export default function HomePage() {
       <AboutLede />
       <ImpactBand />
       <SolutionsGrid />
+      <SapTransformationBand />
       <FeaturedCaseStudy />
       <EngageGrid />
       <SectorsGrid />

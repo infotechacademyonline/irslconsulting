@@ -34,7 +34,7 @@ export function Nav() {
       <Container className="flex h-[68px] items-center justify-between gap-4 md:h-[76px] md:gap-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-ink md:gap-3"
+          className="inline-flex shrink-0 items-center gap-2.5 text-ink"
           aria-label={`${site.name} — home`}
         >
           <Image
@@ -45,19 +45,21 @@ export function Nav() {
             priority
             className="h-10 w-10 md:h-11 md:w-11"
           />
-          <span className="flex flex-col leading-tight">
-            <span className="text-[16px] font-extrabold tracking-tight text-ink md:text-[18px]">
-              {site.name}
-            </span>
-            <span className="mt-0.5 hidden font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-muted-2 sm:block">
-              {site.legalName} · Risks · Compliance · Audit
-            </span>
+          <span className="text-[16px] font-extrabold tracking-tight text-ink md:text-[17px]">
+            {site.name}
           </span>
         </Link>
 
-        <nav className="hidden gap-7 text-[14.5px] font-medium md:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-5 text-[13.5px] font-medium lg:flex xl:gap-6 xl:text-[14.5px]"
+          aria-label="Primary"
+        >
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="text-ink-2 hover:text-brand">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap text-ink-2 hover:text-brand"
+            >
               {item.label}
             </Link>
           ))}
@@ -72,7 +74,7 @@ export function Nav() {
           </Link>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-md border border-border text-ink-2 md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-md border border-border text-ink-2 lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -94,7 +96,7 @@ export function Nav() {
       {open && (
         <div
           id="mobile-nav"
-          className="border-t border-border bg-white md:hidden"
+          className="border-t border-border bg-white lg:hidden"
           role="dialog"
           aria-label="Site navigation"
         >
