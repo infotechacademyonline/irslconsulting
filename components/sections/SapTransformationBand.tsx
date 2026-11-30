@@ -134,7 +134,12 @@ export function SapTransformationBand() {
 
   function PillarRing() {
     return (
-      <div className="relative mx-auto grid w-full max-w-[460px] place-items-center">
+      /*
+       * The outer wrapper is `aspect-square` so the ring has real height
+       * on every viewport. Without that it collapses to the centre badge
+       * (≈130px) and the chips overlap the centre on narrow screens.
+       */
+      <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[460px]">
         {/* Rings */}
         <svg
           aria-hidden
@@ -158,12 +163,12 @@ export function SapTransformationBand() {
         </svg>
 
         {/* Centre badge */}
-        <div className="relative grid aspect-square w-[130px] place-items-center rounded-full border border-brand-light/40 bg-ink-2 shadow-[0_6px_28px_rgba(46,95,204,0.25)]">
+        <div className="absolute left-1/2 top-1/2 grid aspect-square w-[32%] max-w-[140px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-brand-light/40 bg-ink-2 shadow-[0_6px_28px_rgba(46,95,204,0.25)]">
           <div className="text-center">
-            <div className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-brand-light">
+            <div className="font-mono text-[8.5px] font-semibold uppercase tracking-[0.18em] text-brand-light sm:text-[9.5px]">
               SAP
             </div>
-            <div className="mt-1 text-[22px] font-bold leading-none tracking-tight">
+            <div className="mt-1 text-[18px] font-bold leading-none tracking-tight sm:text-[22px]">
               Transform
             </div>
           </div>
@@ -178,16 +183,16 @@ export function SapTransformationBand() {
             return (
               <li
                 key={p.key}
-                className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5"
+                className="absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1 sm:gap-1.5"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <span
                   aria-hidden
-                  className={`grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-gradient-to-br ${p.tone} text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)]`}
+                  className={`grid h-9 w-9 place-items-center rounded-full border border-white/20 bg-gradient-to-br ${p.tone} text-white shadow-[0_4px_14px_rgba(0,0,0,0.3)] sm:h-11 sm:w-11`}
                 >
-                  <span className="inline-block h-5 w-5">{p.glyph}</span>
+                  <span className="inline-block h-4 w-4 sm:h-5 sm:w-5">{p.glyph}</span>
                 </span>
-                <span className="whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-white/85">
+                <span className="whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.1em] text-white/85 sm:px-2.5 sm:text-[9.5px]">
                   {p.label}
                 </span>
               </li>

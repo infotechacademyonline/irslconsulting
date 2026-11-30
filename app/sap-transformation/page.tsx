@@ -339,7 +339,7 @@ export default function SapTransformationPage() {
 
           <aside aria-label="Our difference" className="relative">
             <div className="relative overflow-hidden rounded-lg border border-border shadow-[0_10px_40px_rgba(0,0,0,0.08)]">
-              <div className="relative aspect-[4/5] w-full">
+              <div className="relative aspect-[16/10] w-full sm:aspect-[4/3] lg:aspect-[4/5]">
                 <Image
                   src={imagery.enterpriseData.src}
                   alt={imagery.enterpriseData.alt}
