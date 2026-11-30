@@ -57,6 +57,7 @@ export const site = {
 export const navItems = [
   { label: 'About', href: '/about' },
   { label: 'Solutions', href: '/solutions' },
+  { label: 'SAP Transformation', href: '/sap-transformation' },
   { label: 'Engage', href: '/engage' },
   { label: 'Sectors', href: '/sectors' },
   { label: 'Insights', href: '/insights' },

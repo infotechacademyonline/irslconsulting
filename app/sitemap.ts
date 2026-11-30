@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/about/leadership',
     '/solutions',
+    '/sap-transformation',
     '/engage',
     '/sectors',
     '/partners',

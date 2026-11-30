@@ -54,6 +54,7 @@ export function Footer() {
           <FooterCol title="Company">
             <FooterLink href="/about">About</FooterLink>
             <FooterLink href="/about/leadership">Leadership</FooterLink>
+            <FooterLink href="/sap-transformation">SAP Transformation</FooterLink>
             <FooterLink href="/partners">Partners</FooterLink>
             <FooterLink href="/engage">Engage</FooterLink>
             <FooterLink href="/sectors">Sectors</FooterLink>
