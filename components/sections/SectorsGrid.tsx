@@ -3,22 +3,24 @@ import Link from 'next/link';
 
 import { Icon } from '@/components/icons';
 import { Container } from '@/components/ui/Container';
+import { imagery } from '@/lib/content/imagery';
 import { sectors } from '@/lib/content/sectors';
 
 export function SectorsGrid() {
   return (
     <section id="sectors" className="relative overflow-hidden py-20">
-      {/* Lagos skyline anchors the sectors block to Nigeria without
-          shouting for attention — sits behind the copy at low opacity. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-40 opacity-25 md:h-56">
+      {/* Lagos skyline anchors the sectors block to Nigeria. Real photo
+          layered over the brand gradient; paper fade keeps the copy readable. */}
+      <div className="pointer-events-none absolute inset-0 z-0">
         <Image
-          src="/assets/sectors/lagos-skyline.svg"
+          src={imagery.lagosCity.src}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-bottom"
+          className="object-cover object-center opacity-[0.14]"
           aria-hidden
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/70 to-white" />
       </div>
       <Container className="relative z-10">
         <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand">

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { CtaBand } from '@/components/layout/CtaBand';
 import { EngageGrid } from '@/components/sections/EngageGrid';
 import { SolutionsGrid } from '@/components/sections/SolutionsGrid';
 import { Container } from '@/components/ui/Container';
+import { imagery } from '@/lib/content/imagery';
 
 export const metadata: Metadata = {
   title: 'Solutions — Nine of the problems we solve most often',
@@ -15,6 +17,59 @@ export const metadata: Metadata = {
 export default function SolutionsPage() {
   return (
     <>
+      {/* Hero with real imagery */}
+      <section className="relative overflow-hidden border-b border-border py-14 md:py-20">
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <Image
+            src={imagery.complianceDocuments.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover opacity-20"
+            aria-hidden
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-white via-white/85 to-white/40" />
+        </div>
+        <Container className="relative z-10 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div>
+            <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand">
+              Solutions
+            </span>
+            <h1 className="mt-3 max-w-[22ch] text-[32px] font-bold leading-tight tracking-tight text-ink text-balance sm:text-[42px] md:text-[52px]">
+              Nine of the problems we solve most often.
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-[16px] leading-relaxed text-muted sm:text-[17px]">
+              From access risk and SoD to platform security — plus the adjacent risk, audit and
+              compliance work we take on. Every solution ties to the Nigerian circular or framework
+              your examiner will quote back to you.
+            </p>
+          </div>
+          <div className="hidden lg:block">
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                'Access Risk',
+                'Controls',
+                'Audit',
+                'ERM',
+                'IAM',
+                '3rd-Party',
+                'Threats',
+                'Data',
+                'Platform',
+              ].map((label) => (
+                <span
+                  key={label}
+                  className="rounded border border-brand/20 bg-white px-2.5 py-2 text-center font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-deep"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <SolutionsGrid />
 
       {/*

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Container } from '@/components/ui/Container';
+import { imagery } from '@/lib/content/imagery';
 import { site } from '@/lib/content/site';
 
 export function AboutLede() {
@@ -32,12 +33,19 @@ export function AboutLede() {
           <div className="mb-8 overflow-hidden rounded-lg border border-border bg-panel">
             <div className="relative aspect-[16/9] w-full">
               <Image
-                src="/assets/brand/about-hero.svg"
-                alt="IRSL Consulting — Lagos practice"
+                src={imagery.advisorySession.src}
+                alt={imagery.advisorySession.alt}
                 fill
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-cover"
               />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-2/30 via-transparent to-transparent"
+              />
+              <div className="absolute bottom-3 left-3 rounded bg-ink-2/80 px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur">
+                IRSL · Lagos practice
+              </div>
             </div>
           </div>
           <p className="mb-4 text-[16.5px] leading-relaxed text-ink-3">

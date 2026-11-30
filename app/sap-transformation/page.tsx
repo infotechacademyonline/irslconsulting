@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { CtaBand } from '@/components/layout/CtaBand';
 import { Container } from '@/components/ui/Container';
+import { imagery } from '@/lib/content/imagery';
 
 export const metadata: Metadata = {
   title: 'SAP Transformation Services — Secure-by-Design SAP Transformation',
@@ -335,29 +337,44 @@ export default function SapTransformationPage() {
             </div>
           </div>
 
-          <aside
-            aria-label="Our difference"
-            className="relative rounded-lg border border-border bg-panel p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] before:absolute before:left-0 before:top-0 before:h-[3px] before:w-11 before:bg-brand before:content-[''] sm:p-8"
-          >
-            <h4 className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-2">
-              Our difference
-            </h4>
-            <p className="text-[17px] font-semibold leading-snug text-ink">
-              Security and governance are not treated as post-go-live cleanup.
-            </p>
-            <p className="mt-4 text-[14.5px] leading-relaxed text-ink-3">
-              They are designed with the process, data and technology decisions that shape the SAP
-              environment.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {['Process', 'Technology', 'Data', 'Identity', 'Controls'].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded border border-brand/25 bg-white px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] text-brand-deep"
-                >
-                  {tag}
-                </span>
-              ))}
+          <aside aria-label="Our difference" className="relative">
+            <div className="relative overflow-hidden rounded-lg border border-border shadow-[0_10px_40px_rgba(0,0,0,0.08)]">
+              <div className="relative aspect-[4/5] w-full">
+                <Image
+                  src={imagery.enterpriseData.src}
+                  alt={imagery.enterpriseData.alt}
+                  fill
+                  sizes="(min-width: 1024px) 420px, 100vw"
+                  className="object-cover"
+                  priority
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-ink-2 via-ink-2/60 to-ink-2/10"
+                />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-7">
+                <h4 className="mb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-brand-light">
+                  Our difference
+                </h4>
+                <p className="text-[18px] font-semibold leading-snug text-white sm:text-[20px]">
+                  Security and governance aren&rsquo;t post-go-live cleanup.
+                </p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-white/80">
+                  They&rsquo;re designed with the process, data and technology decisions that shape
+                  the SAP environment.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {['Process', 'Technology', 'Data', 'Identity', 'Controls'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-white/25 bg-white/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </aside>
         </Container>
@@ -367,24 +384,35 @@ export default function SapTransformationPage() {
       <section className="border-b border-border py-16 md:py-20">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
+            <div className="relative mb-7 overflow-hidden rounded-lg border border-border">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src={imagery.analyticsScreens.src}
+                  alt={imagery.analyticsScreens.alt}
+                  fill
+                  sizes="(min-width: 1024px) 480px, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
             <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-brand">
               The challenge
             </span>
-            <h2 className="mt-3.5 max-w-[22ch] text-[26px] font-bold leading-tight tracking-tight text-ink text-balance md:text-[36px]">
-              Modern SAP transformation requires more than a technical migration.
+            <h2 className="mt-3 max-w-[22ch] text-[26px] font-bold leading-tight tracking-tight text-ink text-balance md:text-[34px]">
+              More than a technical migration.
             </h2>
-            <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-3">
-              A system can go live on schedule and still carry forward fragmented processes, unclear
-              data ownership, brittle integrations, excessive access and weak operational ownership.
-              IRSL&rsquo;s approach brings these decisions into one transformation model.
+            <p className="mt-4 max-w-[56ch] text-[15.5px] leading-relaxed text-ink-3">
+              A system goes live on schedule and still carries fragmented processes, unclear data
+              ownership, brittle integrations and excessive access. We bring those decisions into
+              one transformation model.
             </p>
             <div className="mt-6 rounded-lg border border-brand/25 bg-tint px-5 py-4">
               <div className="mb-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand-deep">
                 The goal
               </div>
               <p className="text-[14.5px] leading-relaxed text-ink">
-                A transformation in which process, technology, data, access and controls can be
-                tested, accepted and operated together.
+                Process, technology, data, access and controls — tested, accepted and operated
+                together.
               </p>
             </div>
           </div>

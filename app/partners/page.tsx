@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { Container } from '@/components/ui/Container';
 import { CtaBand } from '@/components/layout/CtaBand';
 import { PartnerStrip } from '@/components/sections/PartnerStrip';
+import { imagery } from '@/lib/content/imagery';
 
 export const metadata: Metadata = { title: 'Partners & ecosystem' };
 
@@ -57,16 +59,28 @@ export default function PartnersPage() {
               <span aria-hidden>→</span>
             </Link>
           </div>
-          <ul className="grid grid-cols-2 gap-2">
-            {['S/4HANA Readiness', 'Fit-to-Standard', 'Security & GRC', 'BTP & Integration', 'Data Migration', 'Stabilization'].map((label) => (
-              <li
-                key={label}
-                className="rounded border border-brand/20 bg-white px-3 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-deep"
-              >
-                {label}
-              </li>
-            ))}
-          </ul>
+          <div className="relative overflow-hidden rounded-lg border border-border shadow-[0_6px_28px_rgba(0,0,0,0.06)]">
+            <div className="relative aspect-[4/3] w-full">
+              <Image
+                src={imagery.transformation.src}
+                alt={imagery.transformation.alt}
+                fill
+                sizes="(min-width: 1024px) 420px, 100vw"
+                className="object-cover"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-2/70 via-ink-2/10 to-transparent" />
+            </div>
+            <ul className="absolute inset-x-0 bottom-0 grid grid-cols-3 gap-1.5 p-3">
+              {['S/4HANA', 'Security', 'Data', 'BTP', 'Change', 'Stabilize'].map((label) => (
+                <li
+                  key={label}
+                  className="rounded border border-white/30 bg-white/15 px-2 py-1.5 text-center font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
